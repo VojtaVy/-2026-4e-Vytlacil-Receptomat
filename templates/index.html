@@ -40,6 +40,10 @@
         </section>
         <section>
             <h2>Recepty</h2>
+            <label class="filtr-receptu">
+                <input type="checkbox" id="jen-kompletni">
+                Jen recepty, na které mám vše
+            </label>
             <p id="pocet-receptu" role="status">Zobrazeno: {{ recepty|length }} z {{ recepty|length }}</p>
             {% for recept in recepty %}
                 <article class="recept">
@@ -70,8 +74,39 @@
         const zadnaSurovina = document.querySelector("#zadna-surovina");
         const skupinySurovin = vyber.querySelectorAll("fieldset");
         const recepty = document.querySelectorAll(".recept");
+        const jenKompletni = document.querySelector("#jen-kompletni");
         const pocetReceptu = document.querySelector("#pocet-receptu");
         const zadnaShoda = document.querySelector("#zadna-shoda");
+        const klicVyberu = "receptomat-vybrane-suroviny";
+
+        function vybraneSuroviny() {
+            return Array.from(
+                vyber.querySelectorAll("input:checked"),
+                policko => policko.value
+            );
+        }
+
+        function obnovVyber() {
+            try {
+                const ulozenyVyber = JSON.parse(localStorage.getItem(klicVyberu));
+                if (Array.isArray(ulozenyVyber)) {
+                    for (const policko of vyber.querySelectorAll("input[type=checkbox]")) {
+                        policko.checked = ulozenyVyber.includes(policko.value);
+                    }
+                }
+            } catch {
+                // Výběr může fungovat i bez úložiště.
+            }
+        }
+
+        function ulozVyber() {
+            try {
+                localStorage.setItem(klicVyberu, JSON.stringify(vybraneSuroviny()));
+            } catch {
+                // Filtrování funguje i při zablokovaném úložišti.
+            }
+            filtrujRecepty();
+        }
 
         function bezDiakritiky(text) {
             return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
@@ -96,10 +131,7 @@
         }
 
         function filtrujRecepty() {
-            const dostupne = Array.from(
-                vyber.querySelectorAll("input:checked"),
-                policko => policko.value
-            );
+            const dostupne = vybraneSuroviny();
             const vysledky = [];
 
             for (const recept of recepty) {
@@ -117,12 +149,13 @@
                     }
                 }
 
-                recept.hidden = dostupne.length > 0 && nejkratsiTrvanlivost === Infinity;
+                const maVsechnySuroviny = chybi.length === 0;
+                const bezShody = dostupne.length > 0 && nejkratsiTrvanlivost === Infinity;
+                recept.hidden = bezShody || (jenKompletni.checked && !maVsechnySuroviny);
                 if (!recept.hidden) {
                     vysledky.push({ recept, nejkratsiTrvanlivost, pocetChybejicich: chybi.length });
                 }
 
-                const maVsechnySuroviny = chybi.length === 0;
                 recept.classList.toggle("recept-kompletni", maVsechnySuroviny);
                 recept.querySelector(".chybejici-suroviny").textContent =
                     maVsechnySuroviny ? "Máš všechny suroviny." : "Chybí: " + chybi.join(", ");
@@ -143,6 +176,9 @@
             if (pocetReceptu.textContent !== textPoctu) {
                 pocetReceptu.textContent = textPoctu;
             }
+            zadnaShoda.textContent = jenKompletni.checked
+                ? "Na žádný recept zatím nemáš všechny suroviny."
+                : "Žádný recept nevyužívá vybrané suroviny.";
             zadnaShoda.hidden = recepty.length === 0 || vysledky.length > 0;
         }
 
@@ -151,9 +187,11 @@
             for (const policko of vyber.querySelectorAll("input:checked")) {
                 policko.checked = false;
             }
-            filtrujRecepty();
+            ulozVyber();
         });
-        vyber.addEventListener("change", filtrujRecepty);
+        vyber.addEventListener("change", ulozVyber);
+        jenKompletni.addEventListener("change", filtrujRecepty);
+        obnovVyber();
         hledejSuroviny();
         filtrujRecepty();
     </script>

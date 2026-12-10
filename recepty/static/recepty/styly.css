@@ -58,7 +58,7 @@ fieldset {
 }
 
 #pocet-receptu {
-    margin: -0.5rem 0 1rem;
+    margin: 0.25rem 0 1rem;
     color: #4a5e50;
     font-size: 0.9rem;
 }
@@ -98,7 +98,8 @@ legend {
     cursor: pointer;
 }
 
-#vyber-surovin label {
+#vyber-surovin label,
+.filtr-receptu {
     display: flex;
     align-items: center;
     gap: 0.5rem;
