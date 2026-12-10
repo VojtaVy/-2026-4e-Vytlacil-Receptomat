@@ -1,0 +1,67 @@
+[
+    {
+        "model": "recepty.surovina",
+        "pk": 1,
+        "fields": {"nazev": "Vejce", "trvanlivost": 3}
+    },
+    {
+        "model": "recepty.surovina",
+        "pk": 2,
+        "fields": {"nazev": "Špenát", "trvanlivost": 1}
+    },
+    {
+        "model": "recepty.surovina",
+        "pk": 3,
+        "fields": {"nazev": "Olej", "trvanlivost": 4}
+    },
+    {
+        "model": "recepty.surovina",
+        "pk": 4,
+        "fields": {"nazev": "Těstoviny", "trvanlivost": 4}
+    },
+    {
+        "model": "recepty.surovina",
+        "pk": 5,
+        "fields": {"nazev": "Rajče", "trvanlivost": 2}
+    },
+    {
+        "model": "recepty.surovina",
+        "pk": 6,
+        "fields": {"nazev": "Česnek", "trvanlivost": 3}
+    },
+    {
+        "model": "recepty.surovina",
+        "pk": 7,
+        "fields": {"nazev": "Brambory", "trvanlivost": 3}
+    },
+    {
+        "model": "recepty.recept",
+        "pk": 1,
+        "fields": {
+            "nazev": "Omeleta se špenátem",
+            "doba_pripravy": 10,
+            "postup": "Na oleji krátce orestuj špenát. Rozšlehej vejce, nalij je na pánev a na mírném ohni nech omeletu ztuhnout.",
+            "suroviny": [1, 2, 3]
+        }
+    },
+    {
+        "model": "recepty.recept",
+        "pk": 2,
+        "fields": {
+            "nazev": "Těstoviny s rajčaty",
+            "doba_pripravy": 20,
+            "postup": "Uvař těstoviny podle návodu na obalu. Na oleji krátce orestuj nasekaný česnek, přidej nakrájené rajče a podus, dokud nezměkne. Nakonec vmíchej těstoviny.",
+            "suroviny": [3, 4, 5, 6]
+        }
+    },
+    {
+        "model": "recepty.recept",
+        "pk": 3,
+        "fields": {
+            "nazev": "Pečené brambory s česnekem",
+            "doba_pripravy": 40,
+            "postup": "Brambory nakrájej na měsíčky a promíchej s olejem. Peč při 200 °C do změknutí. Nasekaný česnek přimíchej během posledních pěti minut pečení.",
+            "suroviny": [3, 6, 7]
+        }
+    }
+]
