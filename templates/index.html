@@ -39,7 +39,7 @@
                     <h4>Suroviny</h4>
                     <ul>
                         {% for surovina in recept.suroviny.all %}
-                            <li data-surovina="{{ surovina.pk }}">{{ surovina.nazev }}</li>
+                            <li data-surovina="{{ surovina.pk }}" data-trvanlivost="{{ surovina.trvanlivost }}">{{ surovina.nazev }}</li>
                         {% endfor %}
                     </ul>
                     <h4>Postup</h4>
@@ -62,26 +62,44 @@
                 vyber.querySelectorAll("input:checked"),
                 policko => policko.value
             );
-            let pocetVysledku = 0;
+            const vysledky = [];
 
             for (const recept of recepty) {
-                const suroviny = Array.from(recept.querySelectorAll("[data-surovina]"));
-                const chybi = suroviny.filter(
-                    surovina => !dostupne.includes(surovina.dataset.surovina)
-                );
-                const maShodu = chybi.length < suroviny.length;
-                recept.hidden = dostupne.length > 0 && !maShodu;
+                const chybi = [];
+                let nejkratsiTrvanlivost = Infinity;
 
-                if (!recept.hidden) {
-                    pocetVysledku += 1;
+                for (const surovina of recept.querySelectorAll("[data-surovina]")) {
+                    if (dostupne.includes(surovina.dataset.surovina)) {
+                        nejkratsiTrvanlivost = Math.min(
+                            nejkratsiTrvanlivost,
+                            Number(surovina.dataset.trvanlivost)
+                        );
+                    } else {
+                        chybi.push(surovina.textContent);
+                    }
                 }
 
-                const nazvy = chybi.map(surovina => surovina.textContent);
+                recept.hidden = dostupne.length > 0 && nejkratsiTrvanlivost === Infinity;
+                if (!recept.hidden) {
+                    vysledky.push({ recept, nejkratsiTrvanlivost, pocetChybejicich: chybi.length });
+                }
+
                 recept.querySelector(".chybejici-suroviny").textContent =
-                    nazvy.length ? "Chybí: " + nazvy.join(", ") : "Máš všechny suroviny.";
+                    chybi.length ? "Chybí: " + chybi.join(", ") : "Máš všechny suroviny.";
             }
 
-            zadnaShoda.hidden = recepty.length === 0 || pocetVysledku > 0;
+            if (dostupne.length > 0) {
+                vysledky.sort((a, b) =>
+                    a.nejkratsiTrvanlivost - b.nejkratsiTrvanlivost ||
+                    a.pocetChybejicich - b.pocetChybejicich
+                );
+            }
+
+            for (const vysledek of vysledky) {
+                zadnaShoda.before(vysledek.recept);
+            }
+
+            zadnaShoda.hidden = recepty.length === 0 || vysledky.length > 0;
         }
 
         vyber.addEventListener("change", filtrujRecepty);
