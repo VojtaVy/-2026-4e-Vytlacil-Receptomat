@@ -12,26 +12,73 @@
     <main>
         <section>
             <h2>Moje suroviny</h2>
+            <div id="vyber-surovin">
+                {% for surovina in suroviny %}
+                    <div>
+                        <label>
+                            <input type="checkbox" value="{{ surovina.pk }}">
+                            {{ surovina.nazev }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
         </section>
         <section>
             <h2>Recepty</h2>
             {% for recept in recepty %}
-                <article>
+                <article class="recept">
                     <h3>{{ recept.nazev }}</h3>
                     <p>Doba přípravy: {{ recept.doba_pripravy }} min</p>
                     <h4>Suroviny</h4>
                     <ul>
                         {% for surovina in recept.suroviny.all %}
-                            <li>{{ surovina.nazev }}</li>
+                            <li data-surovina="{{ surovina.pk }}">{{ surovina.nazev }}</li>
                         {% endfor %}
                     </ul>
                     <h4>Postup</h4>
                     <p>{{ recept.postup }}</p>
+                    <p class="chybejici-suroviny"></p>
                 </article>
             {% empty %}
                 <p>V databázi zatím nejsou žádné recepty.</p>
             {% endfor %}
+            <p id="zadna-shoda" hidden>Žádný recept nevyužívá vybrané suroviny.</p>
         </section>
     </main>
+    <script>
+        const vyber = document.querySelector("#vyber-surovin");
+        const recepty = document.querySelectorAll(".recept");
+        const zadnaShoda = document.querySelector("#zadna-shoda");
+
+        function filtrujRecepty() {
+            const dostupne = Array.from(
+                vyber.querySelectorAll("input:checked"),
+                policko => policko.value
+            );
+            let pocetVysledku = 0;
+
+            for (const recept of recepty) {
+                const suroviny = Array.from(recept.querySelectorAll("[data-surovina]"));
+                const chybi = suroviny.filter(
+                    surovina => !dostupne.includes(surovina.dataset.surovina)
+                );
+                const maShodu = chybi.length < suroviny.length;
+                recept.hidden = dostupne.length > 0 && !maShodu;
+
+                if (!recept.hidden) {
+                    pocetVysledku += 1;
+                }
+
+                const nazvy = chybi.map(surovina => surovina.textContent);
+                recept.querySelector(".chybejici-suroviny").textContent =
+                    nazvy.length ? "Chybí: " + nazvy.join(", ") : "Máš všechny suroviny.";
+            }
+
+            zadnaShoda.hidden = recepty.length === 0 || pocetVysledku > 0;
+        }
+
+        vyber.addEventListener("change", filtrujRecepty);
+        filtrujRecepty();
+    </script>
 </body>
 </html>
