@@ -144,8 +144,7 @@ input[type="checkbox"] {
     margin-bottom: 0.25rem;
 }
 
-.recept ul,
-.recept h4 + p {
+.recept ul {
     margin-top: 0;
 }
 
@@ -162,6 +161,30 @@ input[type="checkbox"] {
     border-radius: 0.4rem;
     background: #e4efe1;
     color: #264b32;
+}
+
+.postup-receptu {
+    margin-top: 0.75rem;
+    border-radius: 0.4rem;
+    background: #f0f3ea;
+}
+
+.postup-receptu summary {
+    min-height: 44px;
+    padding: 0.6rem 0.75rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.postup-receptu summary:focus-visible {
+    outline: 2px solid #244b38;
+    outline-offset: 2px;
+}
+
+.postup-receptu p {
+    margin: 0;
+    padding: 0 0.75rem 0.75rem;
+    white-space: pre-line;
 }
 
 @media (min-width: 48rem) {

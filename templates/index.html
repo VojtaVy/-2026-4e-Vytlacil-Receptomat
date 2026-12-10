@@ -51,9 +51,11 @@
                             <li data-surovina="{{ surovina.pk }}" data-trvanlivost="{{ surovina.trvanlivost }}">{{ surovina.nazev }}</li>
                         {% endfor %}
                     </ul>
-                    <h4>Postup</h4>
-                    <p>{{ recept.postup }}</p>
                     <p class="chybejici-suroviny"></p>
+                    <details class="postup-receptu">
+                        <summary>Postup přípravy</summary>
+                        <p>{{ recept.postup }}</p>
+                    </details>
                 </article>
             {% empty %}
                 <p>V databázi zatím nejsou žádné recepty.</p>
