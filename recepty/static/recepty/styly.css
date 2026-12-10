@@ -62,7 +62,33 @@ legend {
     font-weight: bold;
 }
 
-label {
+.ovladani-surovin {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.ovladani-surovin label {
+    font-weight: bold;
+}
+
+.ovladani-surovin input,
+.ovladani-surovin button {
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #87988b;
+    border-radius: 0.4rem;
+    background: #fffefa;
+    color: inherit;
+    font: inherit;
+}
+
+.ovladani-surovin button {
+    justify-self: start;
+    cursor: pointer;
+}
+
+#vyber-surovin label {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -72,9 +98,9 @@ label {
     cursor: pointer;
 }
 
-label:hover,
-label:focus-within,
-label:has(input:checked) {
+#vyber-surovin label:hover,
+#vyber-surovin label:focus-within,
+#vyber-surovin label:has(input:checked) {
     background: #dde7d8;
 }
 

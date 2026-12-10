@@ -14,12 +14,18 @@
     <main>
         <section>
             <h2>Moje suroviny</h2>
+            <div class="ovladani-surovin">
+                <label for="hledat-surovinu">Hledat surovinu</label>
+                <input type="search" id="hledat-surovinu" placeholder="Např. rajče">
+                <button type="button" id="zrusit-vyber">Zrušit výběr</button>
+                <p id="zadna-surovina" hidden>Žádná surovina neodpovídá hledání.</p>
+            </div>
             <div id="vyber-surovin">
                 {% for skupina in skupiny %}
                     <fieldset>
                         <legend>{{ skupina.nazev }}</legend>
                         {% for surovina in skupina.suroviny %}
-                            <div>
+                            <div data-nazev="{{ surovina.nazev }}">
                                 <label>
                                     <input type="checkbox" value="{{ surovina.pk }}">
                                     {{ surovina.nazev }}
@@ -56,8 +62,34 @@
     </main>
     <script>
         const vyber = document.querySelector("#vyber-surovin");
+        const hledani = document.querySelector("#hledat-surovinu");
+        const zrusitVyber = document.querySelector("#zrusit-vyber");
+        const zadnaSurovina = document.querySelector("#zadna-surovina");
+        const skupinySurovin = vyber.querySelectorAll("fieldset");
         const recepty = document.querySelectorAll(".recept");
         const zadnaShoda = document.querySelector("#zadna-shoda");
+
+        function bezDiakritiky(text) {
+            return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+        }
+
+        function hledejSuroviny() {
+            const dotaz = bezDiakritiky(hledani.value.trim());
+            let naslaSeSurovina = false;
+
+            for (const skupina of skupinySurovin) {
+                let maShodu = false;
+                for (const radek of skupina.querySelectorAll("[data-nazev]")) {
+                    radek.hidden = !bezDiakritiky(radek.dataset.nazev).includes(dotaz);
+                    maShodu = maShodu || !radek.hidden;
+                }
+
+                skupina.hidden = dotaz !== "" && !maShodu;
+                naslaSeSurovina = naslaSeSurovina || maShodu;
+            }
+
+            zadnaSurovina.hidden = dotaz === "" || naslaSeSurovina;
+        }
 
         function filtrujRecepty() {
             const dostupne = Array.from(
@@ -104,7 +136,15 @@
             zadnaShoda.hidden = recepty.length === 0 || vysledky.length > 0;
         }
 
+        hledani.addEventListener("input", hledejSuroviny);
+        zrusitVyber.addEventListener("click", () => {
+            for (const policko of vyber.querySelectorAll("input:checked")) {
+                policko.checked = false;
+            }
+            filtrujRecepty();
+        });
         vyber.addEventListener("change", filtrujRecepty);
+        hledejSuroviny();
         filtrujRecepty();
     </script>
 </body>
