@@ -13,13 +13,20 @@
         <section>
             <h2>Moje suroviny</h2>
             <div id="vyber-surovin">
-                {% for surovina in suroviny %}
-                    <div>
-                        <label>
-                            <input type="checkbox" value="{{ surovina.pk }}">
-                            {{ surovina.nazev }}
-                        </label>
-                    </div>
+                {% for skupina in skupiny %}
+                    <fieldset>
+                        <legend>{{ skupina.nazev }}</legend>
+                        {% for surovina in skupina.suroviny %}
+                            <div>
+                                <label>
+                                    <input type="checkbox" value="{{ surovina.pk }}">
+                                    {{ surovina.nazev }}
+                                </label>
+                            </div>
+                        {% empty %}
+                            <p>V této skupině zatím nejsou žádné suroviny.</p>
+                        {% endfor %}
+                    </fieldset>
                 {% endfor %}
             </div>
         </section>
