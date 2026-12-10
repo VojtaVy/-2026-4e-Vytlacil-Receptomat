@@ -4,44 +4,57 @@
 
 body {
     margin: 0;
-    background: #f5f6ef;
-    color: #23332a;
+    background: #f6f4ed;
+    color: #23352a;
     font-family: system-ui, sans-serif;
-    line-height: 1.5;
+    line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
 header {
-    padding: 1.25rem 1rem;
-    background: #244b38;
-    color: white;
+    padding: clamp(2rem, 6vw, 4rem) 1rem;
+    background: #1d3b2d;
+    color: #fffaf0;
     text-align: center;
 }
 
 h1 {
     margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: normal;
+    line-height: 1;
 }
 
 main {
     display: grid;
-    gap: 1.5rem;
-    max-width: 70rem;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    max-width: 68rem;
     margin: 0 auto;
-    padding: 1rem;
+    padding: clamp(1rem, 3vw, 2.5rem);
 }
 
 h2 {
-    margin: 0 0 0.75rem;
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
 }
 
 fieldset,
 .recept {
     min-width: 0;
-    margin: 0 0 0.75rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid #c8d2c8;
-    border-radius: 0.5rem;
-    background: white;
+    margin: 0 0 1rem;
+    border: 1px solid #d5dacd;
+    border-radius: 0.75rem;
+}
+
+fieldset {
+    padding: 0.4rem 0.75rem 0.75rem;
+    background: #eef0e6;
+}
+
+.recept {
+    padding: clamp(1rem, 3vw, 1.6rem);
+    background: #fffefa;
 }
 
 legend {
@@ -54,7 +67,15 @@ label {
     align-items: center;
     gap: 0.5rem;
     min-height: 44px;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.4rem;
     cursor: pointer;
+}
+
+label:hover,
+label:focus-within,
+label:has(input:checked) {
+    background: #dde7d8;
 }
 
 input[type="checkbox"] {
@@ -67,6 +88,20 @@ input[type="checkbox"] {
 
 .recept h3 {
     margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 1.2;
+}
+
+.doba-pripravy {
+    width: fit-content;
+    margin: 0.6rem 0 1rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.4rem;
+    background: #edf2e8;
+    color: #33523d;
+    font-size: 0.9rem;
+    font-weight: bold;
 }
 
 .recept h4 {
@@ -80,6 +115,8 @@ input[type="checkbox"] {
 
 .chybejici-suroviny {
     margin-bottom: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid #d5dacd;
     font-weight: bold;
 }
 

@@ -37,7 +37,7 @@
             {% for recept in recepty %}
                 <article class="recept">
                     <h3>{{ recept.nazev }}</h3>
-                    <p>Doba přípravy: {{ recept.doba_pripravy }} min</p>
+                    <p class="doba-pripravy">Doba přípravy: {{ recept.doba_pripravy }} min</p>
                     <h4>Suroviny</h4>
                     <ul>
                         {% for surovina in recept.suroviny.all %}
