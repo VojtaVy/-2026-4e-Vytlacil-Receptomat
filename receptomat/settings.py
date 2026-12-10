@@ -7,8 +7,9 @@ DEBUG = True
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 ROOT_URLCONF = "receptomat.urls"
 
-INSTALLED_APPS = ["recepty"]
+INSTALLED_APPS = ["django.contrib.staticfiles", "recepty"]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+STATIC_URL = "/static/"
 
 TEMPLATES = [
     {
