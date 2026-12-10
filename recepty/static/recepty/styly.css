@@ -57,6 +57,16 @@ fieldset {
     background: #fffefa;
 }
 
+#pocet-receptu {
+    margin: -0.5rem 0 1rem;
+    color: #4a5e50;
+    font-size: 0.9rem;
+}
+
+.recept-kompletni {
+    border-color: #64866b;
+}
+
 legend {
     padding: 0 0.3rem;
     font-weight: bold;
@@ -144,6 +154,14 @@ input[type="checkbox"] {
     padding-top: 0.75rem;
     border-top: 1px solid #d5dacd;
     font-weight: bold;
+}
+
+.recept-kompletni .chybejici-suroviny {
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: #e4efe1;
+    color: #264b32;
 }
 
 @media (min-width: 48rem) {
