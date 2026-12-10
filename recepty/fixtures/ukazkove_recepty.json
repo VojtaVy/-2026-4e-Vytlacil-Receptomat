@@ -35,6 +35,26 @@
         "fields": {"nazev": "Brambory", "trvanlivost": 3}
     },
     {
+        "model": "recepty.surovina",
+        "pk": 8,
+        "fields": {"nazev": "Mozzarella", "trvanlivost": 1}
+    },
+    {
+        "model": "recepty.surovina",
+        "pk": 9,
+        "fields": {"nazev": "Cuketa", "trvanlivost": 2}
+    },
+    {
+        "model": "recepty.surovina",
+        "pk": 10,
+        "fields": {"nazev": "Cibule", "trvanlivost": 3}
+    },
+    {
+        "model": "recepty.surovina",
+        "pk": 11,
+        "fields": {"nazev": "Rýže", "trvanlivost": 4}
+    },
+    {
         "model": "recepty.recept",
         "pk": 1,
         "fields": {
@@ -62,6 +82,36 @@
             "doba_pripravy": 40,
             "postup": "Brambory nakrájej na měsíčky a promíchej s olejem. Peč při 200 °C do změknutí. Nasekaný česnek přimíchej během posledních pěti minut pečení.",
             "suroviny": [3, 6, 7]
+        }
+    },
+    {
+        "model": "recepty.recept",
+        "pk": 4,
+        "fields": {
+            "nazev": "Rajčatový salát s mozzarellou",
+            "doba_pripravy": 10,
+            "postup": "Nakrájej dvě rajčata a jednu mozzarellu na plátky. Střídej je na talíři a nakonec zakápni lžící oleje.",
+            "suroviny": [3, 5, 8]
+        }
+    },
+    {
+        "model": "recepty.recept",
+        "pk": 5,
+        "fields": {
+            "nazev": "Rýže s cuketou a vejcem",
+            "doba_pripravy": 30,
+            "postup": "Uvař rýži podle návodu na obalu. Na oleji osmahni nasekanou cibuli a nakrájenou cuketu. Přidej uvařenou rýži a rozšlehané vejce. Míchej na pánvi, dokud vejce úplně neztuhne.",
+            "suroviny": [1, 3, 9, 10, 11]
+        }
+    },
+    {
+        "model": "recepty.recept",
+        "pk": 6,
+        "fields": {
+            "nazev": "Těstoviny se špenátem a mozzarellou",
+            "doba_pripravy": 20,
+            "postup": "Uvař těstoviny podle návodu na obalu. Na oleji krátce orestuj nasekaný česnek a špenát. Vmíchej scezené těstoviny a na kousky natrhanou mozzarellu. Krátce prohřej, aby mozzarella změkla.",
+            "suroviny": [2, 3, 4, 6, 8]
         }
     }
 ]
