@@ -84,7 +84,8 @@ legend {
 
 .ovladani-surovin input,
 .ovladani-surovin button,
-.filtr-receptu select {
+.filtr-receptu select,
+.kopirovat-seznam {
     min-height: 44px;
     padding: 0.4rem 0.75rem;
     border: 1px solid #87988b;
@@ -97,6 +98,21 @@ legend {
 .ovladani-surovin button {
     justify-self: start;
     cursor: pointer;
+}
+
+.kopirovat-seznam {
+    margin-top: 0.5rem;
+    cursor: pointer;
+}
+
+.stav-kopirovani {
+    margin: 0;
+    color: #4a5e50;
+    font-size: 0.9rem;
+}
+
+.stav-kopirovani:not(:empty) {
+    margin-top: 0.5rem;
 }
 
 .filtr-receptu {

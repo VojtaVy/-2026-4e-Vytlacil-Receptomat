@@ -65,6 +65,8 @@
                         {% endfor %}
                     </ul>
                     <p class="chybejici-suroviny"></p>
+                    <button type="button" class="kopirovat-seznam" hidden>Zkopírovat nákupní seznam</button>
+                    <p class="stav-kopirovani" role="status"></p>
                     <details class="postup-receptu">
                         <summary>Postup přípravy</summary>
                         <p>{{ recept.postup }}</p>
@@ -171,6 +173,14 @@
                 recept.classList.toggle("recept-kompletni", maVsechnySuroviny);
                 recept.querySelector(".chybejici-suroviny").textContent =
                     maVsechnySuroviny ? "Máš všechny suroviny." : "Chybí: " + chybi.join(", ");
+
+                const kopirovat = recept.querySelector(".kopirovat-seznam");
+                const seznam = chybi.join("\n");
+                if (kopirovat.dataset.seznam !== seznam) {
+                    kopirovat.dataset.seznam = seznam;
+                    recept.querySelector(".stav-kopirovani").textContent = "";
+                }
+                kopirovat.hidden = maVsechnySuroviny;
             }
 
             if (dostupne.length > 0) {
@@ -196,6 +206,23 @@
                 zadnaShoda.textContent = "Žádný recept nevyužívá vybrané suroviny.";
             }
             zadnaShoda.hidden = recepty.length === 0 || vysledky.length > 0;
+        }
+
+        for (const recept of recepty) {
+            const kopirovat = recept.querySelector(".kopirovat-seznam");
+            const stav = recept.querySelector(".stav-kopirovani");
+            kopirovat.addEventListener("click", async () => {
+                const seznam = kopirovat.dataset.seznam;
+                let zprava = "Nákupní seznam je zkopírovaný.";
+                try {
+                    await navigator.clipboard.writeText(seznam);
+                } catch {
+                    zprava = "Seznam se nepodařilo zkopírovat. Suroviny můžeš označit a zkopírovat ručně.";
+                }
+                if (kopirovat.dataset.seznam === seznam) {
+                    stav.textContent = zprava;
+                }
+            });
         }
 
         hledani.addEventListener("input", hledejSuroviny);

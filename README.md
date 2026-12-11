@@ -22,3 +22,16 @@ Otevři v prohlížeči [Receptomat](http://127.0.0.1:8000/). Pro další spušt
 - Přednost mají recepty, které využijí vybranou surovinu z nejkratší skupiny trvanlivosti. Při shodě rozhodne nižší počet chybějících surovin.
 
 Django načítá recepty z místní SQLite databáze. Příkaz `loaddata` do ní při prvním spuštění nahraje šest ukázkových receptů ze souboru `recepty/fixtures/ukazkove_recepty.json`. Po instalaci závislostí běží aplikace lokálně bez připojení k internetu.
+
+## Správa receptů a surovin
+
+Před prvním přihlášením vytvoř tabulky administrace a účet správce:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py createsuperuser
+```
+
+Spusť server a přihlas se na stránce [Správa Receptomatu](http://127.0.0.1:8000/admin/). Nejprve přidej suroviny a zvol jejich trvanlivost. Potom přidej recept, vyplň dobu přípravy v minutách, napiš postup a vyber suroviny. Uložený recept se objeví na hlavní stránce.
+
+Ukázková data načítej při založení databáze. Opětovné načtení může přepsat změny v ukázkových receptech a surovinách.
