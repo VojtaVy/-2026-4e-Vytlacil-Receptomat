@@ -83,7 +83,8 @@ legend {
 }
 
 .ovladani-surovin input,
-.ovladani-surovin button {
+.ovladani-surovin button,
+.filtr-receptu select {
     min-height: 44px;
     padding: 0.4rem 0.75rem;
     border: 1px solid #87988b;
@@ -96,6 +97,10 @@ legend {
 .ovladani-surovin button {
     justify-self: start;
     cursor: pointer;
+}
+
+.filtr-receptu {
+    flex-wrap: wrap;
 }
 
 #vyber-surovin label,

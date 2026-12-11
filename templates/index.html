@@ -44,9 +44,18 @@
                 <input type="checkbox" id="jen-kompletni">
                 Jen recepty, na které mám vše
             </label>
+            <label class="filtr-receptu">
+                Maximální doba přípravy
+                <select id="max-doba">
+                    <option value="">Bez omezení</option>
+                    <option value="15">15 minut</option>
+                    <option value="20">20 minut</option>
+                    <option value="30">30 minut</option>
+                </select>
+            </label>
             <p id="pocet-receptu" role="status">Zobrazeno: {{ recepty|length }} z {{ recepty|length }}</p>
             {% for recept in recepty %}
-                <article class="recept">
+                <article class="recept" data-doba-pripravy="{{ recept.doba_pripravy }}">
                     <h3>{{ recept.nazev }}</h3>
                     <p class="doba-pripravy">Doba přípravy: {{ recept.doba_pripravy }} min</p>
                     <h4>Suroviny</h4>
@@ -75,6 +84,7 @@
         const skupinySurovin = vyber.querySelectorAll("fieldset");
         const recepty = document.querySelectorAll(".recept");
         const jenKompletni = document.querySelector("#jen-kompletni");
+        const maxDoba = document.querySelector("#max-doba");
         const pocetReceptu = document.querySelector("#pocet-receptu");
         const zadnaShoda = document.querySelector("#zadna-shoda");
         const klicVyberu = "receptomat-vybrane-suroviny";
@@ -132,6 +142,7 @@
 
         function filtrujRecepty() {
             const dostupne = vybraneSuroviny();
+            const casovyLimit = maxDoba.value === "" ? Infinity : Number(maxDoba.value);
             const vysledky = [];
 
             for (const recept of recepty) {
@@ -151,7 +162,8 @@
 
                 const maVsechnySuroviny = chybi.length === 0;
                 const bezShody = dostupne.length > 0 && nejkratsiTrvanlivost === Infinity;
-                recept.hidden = bezShody || (jenKompletni.checked && !maVsechnySuroviny);
+                const presCasovyLimit = Number(recept.dataset.dobaPripravy) > casovyLimit;
+                recept.hidden = bezShody || presCasovyLimit || (jenKompletni.checked && !maVsechnySuroviny);
                 if (!recept.hidden) {
                     vysledky.push({ recept, nejkratsiTrvanlivost, pocetChybejicich: chybi.length });
                 }
@@ -176,9 +188,13 @@
             if (pocetReceptu.textContent !== textPoctu) {
                 pocetReceptu.textContent = textPoctu;
             }
-            zadnaShoda.textContent = jenKompletni.checked
-                ? "Na žádný recept zatím nemáš všechny suroviny."
-                : "Žádný recept nevyužívá vybrané suroviny.";
+            if (maxDoba.value !== "") {
+                zadnaShoda.textContent = "Žádný recept neodpovídá zvoleným filtrům.";
+            } else if (jenKompletni.checked) {
+                zadnaShoda.textContent = "Na žádný recept zatím nemáš všechny suroviny.";
+            } else {
+                zadnaShoda.textContent = "Žádný recept nevyužívá vybrané suroviny.";
+            }
             zadnaShoda.hidden = recepty.length === 0 || vysledky.length > 0;
         }
 
@@ -191,6 +207,7 @@
         });
         vyber.addEventListener("change", ulozVyber);
         jenKompletni.addEventListener("change", filtrujRecepty);
+        maxDoba.addEventListener("change", filtrujRecepty);
         obnovVyber();
         hledejSuroviny();
         filtrujRecepty();
