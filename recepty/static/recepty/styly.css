@@ -121,8 +121,25 @@ legend {
     margin-top: 1.5rem;
 }
 
-#plan-recepty {
+#plan-recepty,
+#plan-nakup {
     padding-left: 1.25rem;
+}
+
+#souhrn-planu {
+    padding: 0.75rem;
+    border: 1px solid #d5dacd;
+    border-radius: 0.5rem;
+    background: #eef0e6;
+}
+
+#souhrn-planu p,
+#souhrn-planu h3 {
+    margin: 0 0 0.5rem;
+}
+
+#plan-nakup {
+    margin: 0;
 }
 
 #plan-recepty li {

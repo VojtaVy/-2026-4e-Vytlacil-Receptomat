@@ -1,6 +1,10 @@
 const klicPlanu = "receptomat-plan-vareni";
 const seznamPlanu = document.querySelector("#plan-recepty");
 const prazdnyPlan = document.querySelector("#plan-prazdny");
+const souhrnPlanu = document.querySelector("#souhrn-planu");
+const dobaPlanu = document.querySelector("#doba-planu");
+const seznamNakupu = document.querySelector("#plan-nakup");
+const prazdnyNakup = document.querySelector("#nakup-prazdny");
 const kartyPlanu = new Map(
     Array.from(document.querySelectorAll("[data-recept-id]"), karta => [karta.dataset.receptId, karta])
 );
@@ -30,10 +34,12 @@ function zobrazPlan() {
         tlacitko.classList.toggle("v-planu", jeVPlanu);
     }
 
+    let celkovaDoba = 0;
     for (const id of ulozeneRecepty) {
         const karta = kartyPlanu.get(id);
         const nazev = karta.querySelector("h3").textContent;
         const doba = karta.dataset.dobaPripravy;
+        celkovaDoba += Number(doba);
         const polozka = document.createElement("li");
         polozka.textContent = nazev + " · " + doba + " min";
 
@@ -50,6 +56,34 @@ function zobrazPlan() {
         polozka.append(odebrat);
         seznamPlanu.append(polozka);
     }
+
+    souhrnPlanu.hidden = ulozeneRecepty.size === 0;
+    dobaPlanu.textContent = "Příprava celkem: " + celkovaDoba + " min";
+    zobrazNakup();
+}
+
+function zobrazNakup() {
+    const dostupne = new Set(vybraneSuroviny());
+    const chybici = new Map();
+
+    for (const id of ulozeneRecepty) {
+        const karta = kartyPlanu.get(id);
+        for (const surovina of karta.querySelectorAll("[data-surovina]")) {
+            const idSuroviny = surovina.dataset.surovina;
+            if (!dostupne.has(idSuroviny)) {
+                chybici.set(idSuroviny, surovina.textContent);
+            }
+        }
+    }
+
+    seznamNakupu.replaceChildren();
+    const nazvy = [...chybici.values()].sort((a, b) => a.localeCompare(b, "cs"));
+    for (const nazev of nazvy) {
+        const polozka = document.createElement("li");
+        polozka.textContent = nazev;
+        seznamNakupu.append(polozka);
+    }
+    prazdnyNakup.hidden = chybici.size > 0;
 }
 
 function zmenPlan(id) {
@@ -70,4 +104,6 @@ function zmenPlan(id) {
 for (const [id, karta] of kartyPlanu) {
     karta.querySelector(".pridat-do-planu").addEventListener("click", () => zmenPlan(id));
 }
+vyber.addEventListener("change", zobrazNakup);
+zrusitVyber.addEventListener("click", zobrazNakup);
 zobrazPlan();
