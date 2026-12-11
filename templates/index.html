@@ -37,9 +37,15 @@
                     </fieldset>
                 {% endfor %}
             </div>
+            <section id="plan-vareni">
+                <h2>Plán vaření</h2>
+                <p id="plan-prazdny" tabindex="-1">Zatím nemáš v plánu žádný recept.</p>
+                <ul id="plan-recepty"></ul>
+            </section>
         </section>
         <section>
             <h2>Recepty</h2>
+            <a href="#plan-vareni">Zobrazit plán vaření</a>
             <label class="filtr-receptu">
                 <input type="checkbox" id="jen-kompletni">
                 Jen recepty, na které mám vše
@@ -55,7 +61,7 @@
             </label>
             <p id="pocet-receptu" role="status">Zobrazeno: {{ recepty|length }} z {{ recepty|length }}</p>
             {% for recept in recepty %}
-                <article class="recept" data-doba-pripravy="{{ recept.doba_pripravy }}">
+                <article class="recept" data-recept-id="{{ recept.pk }}" data-doba-pripravy="{{ recept.doba_pripravy }}">
                     <h3>{{ recept.nazev }}</h3>
                     <p class="doba-pripravy">Doba přípravy: {{ recept.doba_pripravy }} min</p>
                     <h4>Suroviny</h4>
@@ -71,6 +77,7 @@
                         <summary>Postup přípravy</summary>
                         <p>{{ recept.postup }}</p>
                     </details>
+                    <button type="button" class="pridat-do-planu">Přidat do plánu</button>
                 </article>
             {% empty %}
                 <p>V databázi zatím nejsou žádné recepty.</p>
@@ -239,5 +246,6 @@
         hledejSuroviny();
         filtrujRecepty();
     </script>
+    <script src="{% static 'recepty/plan.js' %}"></script>
 </body>
 </html>

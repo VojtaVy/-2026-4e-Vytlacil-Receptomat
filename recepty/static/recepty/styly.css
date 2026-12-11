@@ -85,7 +85,9 @@ legend {
 .ovladani-surovin input,
 .ovladani-surovin button,
 .filtr-receptu select,
-.kopirovat-seznam {
+.kopirovat-seznam,
+.pridat-do-planu,
+#plan-recepty button {
     min-height: 44px;
     padding: 0.4rem 0.75rem;
     border: 1px solid #87988b;
@@ -102,6 +104,34 @@ legend {
 
 .kopirovat-seznam {
     margin-top: 0.5rem;
+    cursor: pointer;
+}
+
+.pridat-do-planu {
+    margin-top: 0.75rem;
+    cursor: pointer;
+}
+
+.pridat-do-planu.v-planu {
+    background: #e4efe1;
+    font-weight: bold;
+}
+
+#plan-vareni {
+    margin-top: 1.5rem;
+}
+
+#plan-recepty {
+    padding-left: 1.25rem;
+}
+
+#plan-recepty li {
+    margin-bottom: 0.75rem;
+}
+
+#plan-recepty button {
+    display: block;
+    margin-top: 0.25rem;
     cursor: pointer;
 }
 
