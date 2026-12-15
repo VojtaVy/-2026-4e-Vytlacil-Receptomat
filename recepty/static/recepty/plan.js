@@ -8,14 +8,15 @@ const prazdnyNakup = document.querySelector("#nakup-prazdny");
 const kartyPlanu = new Map(
     Array.from(document.querySelectorAll("[data-recept-id]"), karta => [karta.dataset.receptId, karta])
 );
-const ulozeneRecepty = new Set();
+const ulozeneRecepty = new Map();
 
 try {
-    const ulozenaId = JSON.parse(localStorage.getItem(klicPlanu));
-    if (Array.isArray(ulozenaId)) {
-        for (const id of ulozenaId) {
+    const ulozenyPlan = JSON.parse(localStorage.getItem(klicPlanu));
+    if (Array.isArray(ulozenyPlan)) {
+        for (const zaznam of ulozenyPlan) {
+            const [id, datum] = Array.isArray(zaznam) ? zaznam : [zaznam, ""];
             if (kartyPlanu.has(id)) {
-                ulozeneRecepty.add(id);
+                ulozeneRecepty.set(id, typeof datum === "string" ? datum : "");
             }
         }
     }
@@ -35,13 +36,25 @@ function zobrazPlan() {
     }
 
     let celkovaDoba = 0;
-    for (const id of ulozeneRecepty) {
+    for (const [id, datum] of ulozeneRecepty) {
         const karta = kartyPlanu.get(id);
         const nazev = karta.querySelector("h3").textContent;
         const doba = karta.dataset.dobaPripravy;
         celkovaDoba += Number(doba);
         const polozka = document.createElement("li");
         polozka.textContent = nazev + " · " + doba + " min";
+
+        const popisekData = document.createElement("label");
+        popisekData.textContent = "Datum vaření";
+        const poleData = document.createElement("input");
+        poleData.type = "date";
+        poleData.value = datum;
+        poleData.setAttribute("aria-label", "Datum vaření: " + nazev);
+        poleData.addEventListener("change", () => {
+            ulozeneRecepty.set(id, poleData.value);
+            ulozPlan();
+        });
+        popisekData.append(poleData);
 
         const odebrat = document.createElement("button");
         odebrat.type = "button";
@@ -53,7 +66,7 @@ function zobrazPlan() {
             (dalsiTlacitko || prazdnyPlan).focus();
         });
 
-        polozka.append(odebrat);
+        polozka.append(popisekData, odebrat);
         seznamPlanu.append(polozka);
     }
 
@@ -66,7 +79,7 @@ function zobrazNakup() {
     const dostupne = new Set(vybraneSuroviny());
     const chybici = new Map();
 
-    for (const id of ulozeneRecepty) {
+    for (const id of ulozeneRecepty.keys()) {
         const karta = kartyPlanu.get(id);
         for (const surovina of karta.querySelectorAll("[data-surovina]")) {
             const idSuroviny = surovina.dataset.surovina;
@@ -86,18 +99,22 @@ function zobrazNakup() {
     prazdnyNakup.hidden = chybici.size > 0;
 }
 
-function zmenPlan(id) {
-    if (ulozeneRecepty.has(id)) {
-        ulozeneRecepty.delete(id);
-    } else {
-        ulozeneRecepty.add(id);
-    }
-
+function ulozPlan() {
     try {
         localStorage.setItem(klicPlanu, JSON.stringify([...ulozeneRecepty]));
     } catch {
         // Změna se projeví i při zablokovaném úložišti.
     }
+}
+
+function zmenPlan(id) {
+    if (ulozeneRecepty.has(id)) {
+        ulozeneRecepty.delete(id);
+    } else {
+        ulozeneRecepty.set(id, "");
+    }
+
+    ulozPlan();
     zobrazPlan();
 }
 

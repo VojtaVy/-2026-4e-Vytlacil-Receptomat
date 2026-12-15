@@ -87,7 +87,8 @@ legend {
 .filtr-receptu select,
 .kopirovat-seznam,
 .pridat-do-planu,
-#plan-recepty button {
+#plan-recepty button,
+#plan-recepty input[type="date"] {
     min-height: 44px;
     padding: 0.4rem 0.75rem;
     border: 1px solid #87988b;
@@ -144,6 +145,16 @@ legend {
 
 #plan-recepty li {
     margin-bottom: 0.75rem;
+}
+
+#plan-recepty label {
+    display: block;
+    margin-top: 0.25rem;
+}
+
+#plan-recepty input[type="date"] {
+    display: block;
+    max-width: 100%;
 }
 
 #plan-recepty button {

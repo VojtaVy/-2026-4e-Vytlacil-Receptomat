@@ -35,3 +35,7 @@ Před prvním přihlášením vytvoř tabulky administrace a účet správce:
 Spusť server a přihlas se na stránce [Správa Receptomatu](http://127.0.0.1:8000/admin/). Nejprve přidej suroviny a zvol jejich trvanlivost. Potom přidej recept, vyplň dobu přípravy v minutách, napiš postup a vyber suroviny. Uložený recept se objeví na hlavní stránce.
 
 Ukázková data načítej při založení databáze. Opětovné načtení může přepsat změny v ukázkových receptech a surovinách.
+
+## Plán vaření
+
+Tlačítkem **Přidat do plánu** si ulož recept na později. V plánu můžeš u každého receptu nastavit datum vaření. Pod plánem najdeš součet dob přípravy a společný nákupní seznam podle surovin, které máš doma. Plán včetně dat se ukládá v prohlížeči.
