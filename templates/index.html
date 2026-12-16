@@ -51,8 +51,16 @@
                 <div id="souhrn-planu" hidden>
                     <p id="doba-planu"></p>
                     <h3>Nákupní seznam</h3>
-                    <p id="nakup-prazdny" hidden>Máš všechny suroviny pro svůj plán.</p>
+                    <label class="filtr-nakupu">
+                        Den vaření
+                        <select id="den-nakupu">
+                            <option value="">Celý plán</option>
+                        </select>
+                    </label>
+                    <p id="nakup-prazdny" hidden>Máš všechny suroviny pro vybrané recepty.</p>
                     <ul id="plan-nakup"></ul>
+                    <button type="button" id="kopirovat-plan" class="kopirovat-seznam" hidden>Zkopírovat nákupní seznam</button>
+                    <p id="stav-kopirovani-planu" class="stav-kopirovani" role="status"></p>
                 </div>
             </section>
         </section>
@@ -231,21 +239,25 @@
             zadnaShoda.hidden = recepty.length === 0 || vysledky.length > 0;
         }
 
-        for (const recept of recepty) {
-            const kopirovat = recept.querySelector(".kopirovat-seznam");
-            const stav = recept.querySelector(".stav-kopirovani");
-            kopirovat.addEventListener("click", async () => {
-                const seznam = kopirovat.dataset.seznam;
+        function pripravKopirovani(tlacitko, stav) {
+            tlacitko.addEventListener("click", async () => {
+                const seznam = tlacitko.dataset.seznam;
                 let zprava = "Nákupní seznam je zkopírovaný.";
                 try {
                     await navigator.clipboard.writeText(seznam);
                 } catch {
                     zprava = "Seznam se nepodařilo zkopírovat. Suroviny můžeš označit a zkopírovat ručně.";
                 }
-                if (kopirovat.dataset.seznam === seznam) {
+                if (tlacitko.dataset.seznam === seznam) {
                     stav.textContent = zprava;
                 }
             });
+        }
+
+        for (const recept of recepty) {
+            const kopirovat = recept.querySelector(".kopirovat-seznam");
+            const stav = recept.querySelector(".stav-kopirovani");
+            pripravKopirovani(kopirovat, stav);
         }
 
         hledani.addEventListener("input", hledejSuroviny);

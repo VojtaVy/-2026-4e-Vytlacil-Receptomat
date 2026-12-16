@@ -5,6 +5,9 @@ const souhrnPlanu = document.querySelector("#souhrn-planu");
 const dobaPlanu = document.querySelector("#doba-planu");
 const seznamNakupu = document.querySelector("#plan-nakup");
 const prazdnyNakup = document.querySelector("#nakup-prazdny");
+const denNakupu = document.querySelector("#den-nakupu");
+const kopirovatPlan = document.querySelector("#kopirovat-plan");
+const stavKopirovaniPlanu = document.querySelector("#stav-kopirovani-planu");
 const kartyPlanu = new Map(
     Array.from(document.querySelectorAll("[data-recept-id]"), karta => [karta.dataset.receptId, karta])
 );
@@ -24,7 +27,7 @@ try {
     // Plán lze používat i bez uložení v prohlížeči.
 }
 
-function zobrazPlan() {
+function zobrazPlan(aktivniRecept) {
     seznamPlanu.replaceChildren();
     prazdnyPlan.hidden = ulozeneRecepty.size > 0;
 
@@ -35,8 +38,15 @@ function zobrazPlan() {
         tlacitko.classList.toggle("v-planu", jeVPlanu);
     }
 
+    const serazenyPlan = [...ulozeneRecepty].sort(([, prvniDatum], [, druheDatum]) => {
+        if (!prvniDatum || !druheDatum) {
+            return Number(!prvniDatum) - Number(!druheDatum);
+        }
+        return prvniDatum.localeCompare(druheDatum, "cs", { numeric: true });
+    });
+
     let celkovaDoba = 0;
-    for (const [id, datum] of ulozeneRecepty) {
+    for (const [id, datum] of serazenyPlan) {
         const karta = kartyPlanu.get(id);
         const nazev = karta.querySelector("h3").textContent;
         const doba = karta.dataset.dobaPripravy;
@@ -53,6 +63,7 @@ function zobrazPlan() {
         poleData.addEventListener("change", () => {
             ulozeneRecepty.set(id, poleData.value);
             ulozPlan();
+            zobrazPlan(document.activeElement === poleData ? id : undefined);
         });
         popisekData.append(poleData);
 
@@ -68,10 +79,24 @@ function zobrazPlan() {
 
         polozka.append(popisekData, odebrat);
         seznamPlanu.append(polozka);
+        if (id === aktivniRecept) {
+            poleData.focus({ preventScroll: true });
+        }
     }
 
     souhrnPlanu.hidden = ulozeneRecepty.size === 0;
     dobaPlanu.textContent = "Příprava celkem: " + celkovaDoba + " min";
+
+    const vybranyDen = denNakupu.value;
+    const dny = new Set(serazenyPlan.map(([, datum]) => datum).filter(Boolean));
+    denNakupu.replaceChildren(new Option("Celý plán", ""));
+    for (const datum of dny) {
+        const [rok, mesic, den] = datum.split("-");
+        denNakupu.append(new Option(Number(den) + ". " + Number(mesic) + ". " + rok, datum));
+    }
+    if (dny.has(vybranyDen)) {
+        denNakupu.value = vybranyDen;
+    }
     zobrazNakup();
 }
 
@@ -79,7 +104,10 @@ function zobrazNakup() {
     const dostupne = new Set(vybraneSuroviny());
     const chybici = new Map();
 
-    for (const id of ulozeneRecepty.keys()) {
+    for (const [id, datum] of ulozeneRecepty) {
+        if (denNakupu.value && datum !== denNakupu.value) {
+            continue;
+        }
         const karta = kartyPlanu.get(id);
         for (const surovina of karta.querySelectorAll("[data-surovina]")) {
             const idSuroviny = surovina.dataset.surovina;
@@ -97,6 +125,12 @@ function zobrazNakup() {
         seznamNakupu.append(polozka);
     }
     prazdnyNakup.hidden = chybici.size > 0;
+    const textSeznamu = nazvy.join("\n");
+    if (kopirovatPlan.dataset.seznam !== textSeznamu) {
+        kopirovatPlan.dataset.seznam = textSeznamu;
+        stavKopirovaniPlanu.textContent = "";
+    }
+    kopirovatPlan.hidden = nazvy.length === 0;
 }
 
 function ulozPlan() {
@@ -123,4 +157,6 @@ for (const [id, karta] of kartyPlanu) {
 }
 vyber.addEventListener("change", zobrazNakup);
 zrusitVyber.addEventListener("click", zobrazNakup);
+denNakupu.addEventListener("change", zobrazNakup);
+pripravKopirovani(kopirovatPlan, stavKopirovaniPlanu);
 zobrazPlan();

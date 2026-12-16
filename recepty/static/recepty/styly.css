@@ -157,6 +157,7 @@ legend {
 .ovladani-surovin input,
 .ovladani-surovin button,
 .filtr-receptu select,
+.filtr-nakupu select,
 .kopirovat-seznam,
 .pridat-do-planu,
 #plan-recepty button,
@@ -238,6 +239,12 @@ a:focus-visible {
 
 #plan-nakup {
     margin: 0;
+}
+
+.filtr-nakupu {
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
 }
 
 #plan-recepty li {
