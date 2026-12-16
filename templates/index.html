@@ -9,10 +9,17 @@
 </head>
 <body>
     <header>
-        <h1>Receptomat</h1>
+        <div class="zahlavi">
+            <h1>Receptomat</h1>
+            <nav aria-label="Navigace na stránce">
+                <a href="#moje-suroviny">Suroviny</a>
+                <a href="#vysledky-receptu">Recepty</a>
+                <a href="#plan-vareni">Plán vaření</a>
+            </nav>
+        </div>
     </header>
     <main>
-        <section>
+        <section id="moje-suroviny">
             <h2>Moje suroviny</h2>
             <div class="ovladani-surovin">
                 <label for="hledat-surovinu">Hledat surovinu</label>
@@ -49,46 +56,49 @@
                 </div>
             </section>
         </section>
-        <section>
+        <section id="vysledky-receptu">
             <h2>Recepty</h2>
-            <a href="#plan-vareni">Zobrazit plán vaření</a>
-            <label class="filtr-receptu">
-                <input type="checkbox" id="jen-kompletni">
-                Jen recepty, na které mám vše
-            </label>
-            <label class="filtr-receptu">
-                Maximální doba přípravy
-                <select id="max-doba">
-                    <option value="">Bez omezení</option>
-                    <option value="15">15 minut</option>
-                    <option value="20">20 minut</option>
-                    <option value="30">30 minut</option>
-                </select>
-            </label>
-            <p id="pocet-receptu" role="status">Zobrazeno: {{ recepty|length }} z {{ recepty|length }}</p>
-            {% for recept in recepty %}
-                <article class="recept" data-recept-id="{{ recept.pk }}" data-doba-pripravy="{{ recept.doba_pripravy }}">
-                    <h3>{{ recept.nazev }}</h3>
-                    <p class="doba-pripravy">Doba přípravy: {{ recept.doba_pripravy }} min</p>
-                    <h4>Suroviny</h4>
-                    <ul>
-                        {% for surovina in recept.suroviny.all %}
-                            <li data-surovina="{{ surovina.pk }}" data-trvanlivost="{{ surovina.trvanlivost }}">{{ surovina.nazev }}</li>
-                        {% endfor %}
-                    </ul>
-                    <p class="chybejici-suroviny"></p>
-                    <button type="button" class="kopirovat-seznam" hidden>Zkopírovat nákupní seznam</button>
-                    <p class="stav-kopirovani" role="status"></p>
-                    <details class="postup-receptu">
-                        <summary>Postup přípravy</summary>
-                        <p>{{ recept.postup }}</p>
-                    </details>
-                    <button type="button" class="pridat-do-planu">Přidat do plánu</button>
-                </article>
-            {% empty %}
-                <p>V databázi zatím nejsou žádné recepty.</p>
-            {% endfor %}
-            <p id="zadna-shoda" hidden>Žádný recept nevyužívá vybrané suroviny.</p>
+            <div class="filtry-vysledku">
+                <label class="filtr-receptu">
+                    <input type="checkbox" id="jen-kompletni">
+                    Jen recepty, na které mám vše
+                </label>
+                <label class="filtr-receptu">
+                    Maximální doba přípravy
+                    <select id="max-doba">
+                        <option value="">Bez omezení</option>
+                        <option value="15">15 minut</option>
+                        <option value="20">20 minut</option>
+                        <option value="30">30 minut</option>
+                    </select>
+                </label>
+                <p id="pocet-receptu" role="status">Zobrazeno: {{ recepty|length }} z {{ recepty|length }}</p>
+            </div>
+            <div class="mrizka-receptu">
+                {% for recept in recepty %}
+                    <article class="recept" data-recept-id="{{ recept.pk }}" data-doba-pripravy="{{ recept.doba_pripravy }}">
+                        <h3>{{ recept.nazev }}</h3>
+                        <p class="doba-pripravy">Doba přípravy: {{ recept.doba_pripravy }} min</p>
+                        <h4>Suroviny</h4>
+                        <ul>
+                            {% for surovina in recept.suroviny.all %}
+                                <li data-surovina="{{ surovina.pk }}" data-trvanlivost="{{ surovina.trvanlivost }}">{{ surovina.nazev }}</li>
+                            {% endfor %}
+                        </ul>
+                        <p class="chybejici-suroviny"></p>
+                        <button type="button" class="kopirovat-seznam" hidden>Zkopírovat nákupní seznam</button>
+                        <p class="stav-kopirovani" role="status"></p>
+                        <details class="postup-receptu">
+                            <summary>Postup přípravy</summary>
+                            <p>{{ recept.postup }}</p>
+                        </details>
+                        <button type="button" class="pridat-do-planu">Přidat do plánu</button>
+                    </article>
+                {% empty %}
+                    <p>V databázi zatím nejsou žádné recepty.</p>
+                {% endfor %}
+                <p id="zadna-shoda" hidden>Žádný recept nevyužívá vybrané suroviny.</p>
+            </div>
         </section>
     </main>
     <script>
